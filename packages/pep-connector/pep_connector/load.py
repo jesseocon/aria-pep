@@ -126,7 +126,7 @@ COMMIT TRANSACTION;"""
 
 
 def _client(project: str, client: Any) -> Any:
-    from aria_runner import bq
+    from aria_connector_sdk import bq
 
     # Requests time out (120 s) when a call sets none; the client's retry repeats them.
     return client if client is not None else bq.client(project)

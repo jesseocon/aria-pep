@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Heal PEP reservation exports and load them for aria-runner."
 requires-python = ">=3.11"
 dependencies = [
-    "aria-runner",
+    "aria-connector-sdk",
     "dbt-bigquery>=1.8,<2",
     "google-api-python-client>=2",
     "google-auth>=2",

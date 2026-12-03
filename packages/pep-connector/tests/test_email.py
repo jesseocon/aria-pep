@@ -10,9 +10,9 @@ from email.message import EmailMessage
 from pathlib import Path
 
 import pytest
-from aria_runner import mailbox
-from aria_runner.connectors import ConnectorManifest
-from aria_runner.sessions import FileSessionStore
+from aria_connector_sdk import mailbox
+from aria_connector_sdk.connectors import ConnectorManifest
+from aria_connector_sdk.sessions import FileSessionStore
 from test_assemble import _row
 
 from pep_connector.inbox import fetch_inbox, saved_name

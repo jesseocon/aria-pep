@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from aria_runner.sdk import RunContext
+from aria_connector_sdk.sdk import RunContext
 
 BQ_PROJECT = {"development": "hospitalityops-dev", "production": "hospitalityops"}
 

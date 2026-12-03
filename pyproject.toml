@@ -5,9 +5,14 @@ description = "PEP reservation drops to PMS stay nights and reservation-night OT
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "aria-runner",
+    # The connector API and the run API harness. The whole runner (the database harness) is the
+    # "runner" extra: HARNESS=runner images (the default) install it, HARNESS=sdk images don't.
+    "aria-connector-sdk",
     "pep-connector",
 ]
+
+[project.optional-dependencies]
+runner = ["aria-runner"]
 
 [tool.uv.workspace]
 members = ["packages/pep-connector"]
@@ -15,9 +20,10 @@ members = ["packages/pep-connector"]
 [tool.uv.sources]
 pep-connector = { workspace = true }
 aria-runner = { path = "../aria-runner" }
+aria-connector-sdk = { path = "../aria-runner/packages/aria-connector-sdk" }
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = ["aria-runner", "pytest>=8"]
 
 [tool.pytest.ini_options]
 addopts = ["-ra"]

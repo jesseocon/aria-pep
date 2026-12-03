@@ -6,8 +6,8 @@ import logging
 from pathlib import Path
 
 import pytest
-from aria_runner.sdk import RunContext
-from aria_runner.testing import assert_progress_contract
+from aria_connector_sdk.sdk import RunContext
+from aria_connector_sdk.testing import assert_progress_contract
 
 from pep_connector.connector import _step
 OVERTIME = "budget"
