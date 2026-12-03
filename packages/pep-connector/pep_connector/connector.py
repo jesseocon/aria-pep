@@ -17,7 +17,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from aria_runner.sdk import RunContext, RunResult
+from aria_connector_sdk.sdk import RunContext, RunResult
 
 from pep_connector.drive import (
     SyncOutcome,

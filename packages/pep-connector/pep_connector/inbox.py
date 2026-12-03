@@ -23,7 +23,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from aria_runner import mailbox
+from aria_connector_sdk import mailbox
 
 from pep_connector.final_audit import xlsx_to_csv
 from pep_connector.prepare import RESERVATIONS, PreparedRun, prepare_run

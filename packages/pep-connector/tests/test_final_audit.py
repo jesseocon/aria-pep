@@ -6,7 +6,7 @@ from pathlib import Path
 
 from openpyxl import Workbook
 
-from aria_runner import mailbox
+from aria_connector_sdk import mailbox
 from pep_connector.final_audit import business_day, xlsx_to_csv
 from pep_connector.inbox import _reports
 from pep_connector.prepare import classify, prepare_run

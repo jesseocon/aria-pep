@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 from openpyxl import Workbook, load_workbook
 
-from aria_runner import mailbox
+from aria_connector_sdk import mailbox
 from pep_connector.final_audit import business_day, xlsx_to_csv
 from pep_connector.inbox import _sort_attachments
 from pep_connector.prepare import classify, prepare_run

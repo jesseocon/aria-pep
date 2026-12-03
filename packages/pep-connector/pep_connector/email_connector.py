@@ -16,8 +16,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any
 
-from aria_runner import mailbox
-from aria_runner.sdk import RunContext, RunResult
+from aria_connector_sdk import mailbox
+from aria_connector_sdk.sdk import RunContext, RunResult
 
 from pep_connector.connector import _load, _step, _transform, log_prepared, report_files
 from pep_connector.inbox import (
