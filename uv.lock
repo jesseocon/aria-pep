@@ -112,11 +112,6 @@ dependencies = [
     { name = "pep-connector" },
 ]
 
-[package.optional-dependencies]
-runner = [
-    { name = "aria-runner" },
-]
-
 [package.dev-dependencies]
 dev = [
     { name = "aria-runner" },
@@ -126,10 +121,8 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aria-connector-sdk", directory = "../aria-runner/packages/aria-connector-sdk" },
-    { name = "aria-runner", marker = "extra == 'runner'", directory = "../aria-runner" },
     { name = "pep-connector", editable = "packages/pep-connector" },
 ]
-provides-extras = ["runner"]
 
 [package.metadata.requires-dev]
 dev = [
