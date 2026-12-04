@@ -1,5 +1,5 @@
 # gcloud builds submit uploads what this doesn't list (without it, gcloud would skip .gitignore's
-# entries, sdk-dist/ among them: the HARNESS=sdk build needs the wheel there).
+# entries, sdk-dist/ among them: the image build needs the wheel there).
 .git
 **/.venv
 **/__pycache__
