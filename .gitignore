@@ -7,3 +7,6 @@ transform/target/
 transform/dbt_packages/
 transform/logs/
 out/
+
+# The pinned aria-connector-sdk wheel fetched into the build context (Dockerfile, HARNESS=sdk).
+sdk-dist/
