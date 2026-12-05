@@ -19,6 +19,7 @@ from typing import Any
 
 from aria_connector_sdk.sdk import RunContext, RunResult
 
+from pep_connector import loaded_tables
 from pep_connector.drive import (
     SyncOutcome,
     build_service,
@@ -200,6 +201,8 @@ def _load_batches(ctx: RunContext, prepared: PreparedRun) -> tuple[list[dict[str
                 result.bronze,
                 result.merged_rows,
             )
+            project, dataset, table = result.bronze.split(".")
+            loaded_tables.record(ctx, table, project=project, dataset=dataset, rows=result.merged_rows, kind="bronze")
             loads.append(
                 {
                     "stream": batch.stream,
