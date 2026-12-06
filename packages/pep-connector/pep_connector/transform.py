@@ -10,6 +10,8 @@ from typing import Any
 
 from aria_connector_sdk.sdk import RunContext
 
+from pep_connector import loaded_tables
+
 BQ_PROJECT = {"development": "hospitalityops-dev", "production": "hospitalityops"}
 
 
@@ -49,6 +51,12 @@ def dbt_executable() -> Path:
     raise FileNotFoundError(f"dbt is not installed next to {sys.executable}")
 
 
+def dbt_target(ctx: RunContext, environment: str) -> Path:
+    """Where dbt writes run_results.json for one warehouse's run (its --target-path), read after
+    the run for the tables it built."""
+    return Path(ctx.work_dir) / "dbt-target" / environment
+
+
 def target_environments(ctx: RunContext) -> list[str]:
     only = ctx.params.get("environment")
     if only:
@@ -57,7 +65,8 @@ def target_environments(ctx: RunContext) -> list[str]:
 
 
 def run_dbt(ctx: RunContext) -> list[str]:
-    """Run dbt for each warehouse on the connection. Child output is the run log."""
+    """Run dbt for each warehouse on the connection. Child output is the run log. The silver
+    and gold tables each run built go into the run's loaded_tables."""
     project = dbt_project_dir()
     dbt = dbt_executable()
     ran: list[str] = []
@@ -83,7 +92,9 @@ def run_dbt(ctx: RunContext) -> list[str]:
             "DBT_BIGQUERY_PROJECT": rendered["bq_project"],
             "DBT_BIGQUERY_DATASET": f"silver_{rendered['org_id']}",
         }
-        ctx.run_command(
+        target = dbt_target(ctx, environment)
+        loaded_tables.run_dbt(
+            ctx,
             [
                 str(dbt),
                 "run",
@@ -91,9 +102,13 @@ def run_dbt(ctx: RunContext) -> list[str]:
                 str(project),
                 "--profiles-dir",
                 str(project),
+                "--target-path",
+                str(target),
                 "--vars",
                 vars_json,
             ],
+            target_dir=target,
+            project=rendered["bq_project"],
             env=env,
             cwd=project,
             step="transform",
